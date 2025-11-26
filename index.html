@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Humanizer • Rescriere & Rezumat</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="light">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><strong>Humanizer</strong><div class="tag">Rescriere • Detectare • Rezumat</div></div>
+
+      <nav class="menu">
+        <button id="btnHumanizeSide" class="menu-btn">Rescrie (student)</button>
+        <button id="btnDetectSide" class="menu-btn">Detectează AI</button>
+        <button id="btnSummSide" class="menu-btn">Rezumat pe puncte</button>
+      </nav>
+
+      <div class="sidebar-controls">
+        <label class="checkbox"><input id="useLocalModel" type="checkbox"> Folosește Ollama local (fallback)</label>
+        <label class="checkbox"><input id="autoSummary" type="checkbox"> Rezumat automat</label>
+        <label class="checkbox"><input id="shortBullets" type="checkbox" checked> Fraze scurte</label>
+        <div class="theme-toggle-wrap"><button id="toggleTheme" class="btn-simple">Light / Dark</button></div>
+        <div class="small-note">Model local: <span id="modelStatus">deconectat</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><h2>Humanizer • Vfinal</h2><p class="subtitle">Rescriere naturală (GROQ) + fallback Ollama</p></div>
+        <div class="top-actions">
+          <button id="btnApply" class="btn-primary">Aplică: Rescrie + Rezumă</button>
+          <button id="btnExport" class="btn-ghost">Export PDF</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="panel input-panel">
+          <h3>Text de intrare</h3>
+          <textarea id="inputText" placeholder="Lipește textul aici..." rows="8"></textarea>
+          <div class="controls-row">
+            <button id="btnDetect" class="btn">Detectează AI</button>
+            <button id="btnHumanize" class="btn">Rescrie inteligent</button>
+            <button id="btnClear" class="btn-ghost">Șterge</button>
+            <button id="btnSummary" class="btn">Rezumat pe puncte</button>
+          </div>
+          <div id="statusMessage" class="status"></div>
+        </div>
+
+        <div class="panel output-panel">
+          <h3>Text rezultat</h3>
+          <textarea id="outputText" placeholder="Rezultatul va apărea aici..." rows="10" readonly></textarea>
+          <div class="controls-row">
+            <button id="btnCopy" class="btn">Copiază</button>
+            <button id="btnDownload" class="btn">Descarcă</button>
+            <button id="btnClearOutput" class="btn-ghost">Șterge rezultat</button>
+          </div>
+        </div>
+
+        <aside class="sidepanel">
+          <div class="panel small">
+            <h4>Rezumat (puncte)</h4>
+            <div id="summaryBox" class="summary-box">Apasă "Rezumat pe puncte" sau bifează "Rezumat automat".</div>
+          </div>
+
+          <div class="panel small">
+            <h4>Scor AI</h4>
+            <div class="ai-score-wrap">
+              <div class="ai-bar-bg"><div id="aiScoreBar" class="ai-bar"></div></div>
+              <div class="ai-percent"><span id="aiScoreText">0%</span></div>
+            </div>
+          </div>
+        </aside>
+
+      </section>
+
+      <footer class="footer"><div>© Humanizer • 2025</div><div class="footer-right">Site pregătit pentru deploy</div></footer>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
